@@ -1,5 +1,6 @@
 <script setup>
-// Entrar ou criar conta. A senha vai para a API por HTTPS e só ela confere o hash;
+// Entrar ou criar conta (conta única: a mesma do Questões, do Listas e do Fatura). A senha vai
+// para a contas-api por HTTPS e só ela confere o hash;
 // o navegador recebe de volta apenas o token.
 import { computed, ref } from "vue";
 import Icone from "./Icone.vue";
@@ -101,7 +102,8 @@ async function enviar() {
     <Icone nome="logo" class="icone-grande" />
     <p>
       Crie e gerencie <strong>listas de propósito geral</strong>: compras, tarefas, desejos,
-      lembretes e muito mais. Tudo em um só lugar, de forma prática e acessível.
+      lembretes e muito mais. Tudo em um só lugar, de forma prática e acessível. A conta é a mesma
+      do Questões e do Fatura.
     </p>
   </section>
 </template>
