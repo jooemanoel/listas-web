@@ -12,7 +12,8 @@
 //
 // Ao mudar este arquivo de forma relevante, troque a VERSAO: o cache antigo é apagado.
 
-const VERSAO = "listas-app-v2";
+const PREFIXO = "listas-app-v";
+const VERSAO = `${PREFIXO}2`;
 
 const ARQUIVOS_INICIAIS = [
   "./",
@@ -43,10 +44,12 @@ async function guardarApp() {
 }
 
 self.addEventListener("activate", (evento) => {
+  // Só os caches deste app: a origem (jooemanoel.github.io) é dividida com os outros,
+  // e caches.keys() lista os de todos.
   evento.waitUntil(
     caches
       .keys()
-      .then((nomes) => Promise.all(nomes.filter((n) => n !== VERSAO).map((n) => caches.delete(n))))
+      .then((nomes) => Promise.all(nomes.filter((n) => n.startsWith(PREFIXO) && n !== VERSAO).map((n) => caches.delete(n))))
   );
   self.clients.claim();
 });
